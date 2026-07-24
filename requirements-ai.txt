@@ -1,0 +1,33 @@
+# Install with: pip install -r requirements-ai.txt --extra-index-url https://download.pytorch.org/whl/cu121
+# Adjust the CUDA suffix (cu121/cu124/etc.) to match `nvidia-smi` on your GPU machine.
+
+torch==2.5.1
+torchvision==0.20.1
+opencv-python-headless==4.10.0.84
+onnxruntime-gpu==1.20.1
+transformers==4.47.1
+accelerate==1.2.1
+ultralytics==8.3.55
+sentence-transformers==3.3.1
+langchain==0.3.13
+langchain-community==0.3.13
+pillow==11.0.0
+tensorboard==2.18.0
+wandb==0.19.1  # optional - only needed if you pass --wandb to train.py
+pyyaml==6.0.2
+
+# faiss-cpu (not faiss-gpu) is in the core requirements.txt, not here -
+# exact search over a furniture-catalog-sized index (thousands, not
+# billions, of vectors) doesn't benefit from GPU acceleration, and
+# faiss-gpu drags in a CUDA-specific build that isn't worth it here.
+
+# Segment Anything 2 is not on PyPI under a stable release name; install
+# directly from Meta's repo:
+# pip install "git+https://github.com/facebookresearch/sam2.git"
+# Then download a checkpoint (see the docstring at the top of
+# app/ai/sam2/segmenter.py for the exact URL and expected path).
+
+# Depth Anything V2 is likewise not a standalone PyPI package; it's
+# loaded via transformers, using the "depth-anything/Depth-Anything-V2-*"
+# checkpoints on HuggingFace Hub, which `transformers` downloads
+# automatically on first use (see DEPTH_MODEL_ID in app/core/config.py).

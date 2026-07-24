@@ -1,0 +1,29 @@
+# PlaceIt AI - room-object detection dataset config
+#
+# Class names below MUST match app/schemas/ai/detection.py's
+# DetectableClass enum exactly (same strings, values() match) - detector.py
+# maps predictions back to DetectableClass by name, and a mismatch here
+# means detections silently get dropped (see YoloDetector._map_class_name).
+#
+# Directory layout expected (relative to this file):
+#   dataset/images/{train,val,test}/*.jpg
+#   dataset/labels/{train,val,test}/*.txt   (YOLO format: class_id cx cy w h, normalized 0-1)
+path: /Users/mc/Downloads/placeit-ai-backend/app/ai/yolo/dataset/Furniture
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 10
+
+names:
+  0: Bed
+  1: Bookcase
+  2: Cabinet
+  3: Chair
+  4: Chest of drawers
+  5: Infant bed
+  6: Sofa bed
+  7: Stool
+  8: Table
+  9: Wardrobe

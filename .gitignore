@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.log
+
+# AI model weights are large and machine-specific — download them via the
+# documented setup steps rather than committing them.
+app/ai/yolo/weights/*.pt
+app/ai/sam2/weights/*.pt
